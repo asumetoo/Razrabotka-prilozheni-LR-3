@@ -1,3 +1,5 @@
+import "bootstrap/dist/css/bootstrap.min.css";
+import "./style.css";
 import {AirlinesPage} from "./pages/airlines/index.js";
 
 const airlineAppRoot = document.getElementById("airline-app");

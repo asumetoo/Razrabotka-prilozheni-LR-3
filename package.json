@@ -1,10 +1,19 @@
 {
   "name": "lab3-avia",
   "version": "1.0.0",
-  "description": "Лабораторная работа №3. Авиакомпании и авиарейсы",
+  "description": "Домашнее задание. Авиакомпании и авиарейсы",
   "private": true,
   "type": "module",
   "dependencies": {
-    "bootstrap": "5.3.3"
+    "bootstrap": "5.3.3",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "vite": "6.4.1"
+  },
+  "scripts": {
+    "start": "vite --host localhost",
+    "build": "vite build --base=./",
+    "model": "node scripts/build-airplane.mjs"
   }
 }

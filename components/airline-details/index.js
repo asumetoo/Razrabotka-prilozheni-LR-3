@@ -1,3 +1,6 @@
+import {FlightExercises} from "../flight-exercises/index.js";
+import {renderAirplane} from "../airplane-model/index.js";
+
 export class AirlineDetails {
     constructor(airlinePageRoot) {
         this.airlinePageRoot = airlinePageRoot;
@@ -29,6 +32,11 @@ export class AirlineDetails {
                     </div>
                 </div>
             </article>
+            <section class="airline-details mb-4" aria-labelledby="airplane-model-heading">
+                <h2 id="airplane-model-heading" class="h4">3D-модель самолёта</h2>
+                <p role="status" class="text-secondary">Загрузка модели…</p>
+                <div class="airplane-viewport" hidden></div>
+            </section>
             <h2 class="h4">Авиарейсы</h2>
             <div class="table-responsive airline-details">
                 <table class="table table-bordered bg-white">
@@ -47,5 +55,8 @@ export class AirlineDetails {
 
     render(airline) {
         this.airlinePageRoot.insertAdjacentHTML("beforeend", this.getHTML(airline));
+        const model = this.airlinePageRoot.querySelector("[aria-labelledby=airplane-model-heading]");
+        renderAirplane(model);
+        new FlightExercises().render(this.airlinePageRoot, airline.flights);
     }
 }
